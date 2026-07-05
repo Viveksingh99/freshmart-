@@ -1,0 +1,1 @@
+{"version":3,"file":"email.d.ts","sourceRoot":"","sources":["../../src/config/email.ts"],"names":[],"mappings":"AAaA,eAAO,MAAM,SAAS,GAAU,SAAS;IACvC,EAAE,EAAE,MAAM,CAAC;IACX,OAAO,EAAE,MAAM,CAAC;IAChB,IAAI,EAAE,MAAM,CAAC;CACd,KAAG,OAAO,CAAC,IAAI,CAYf,CAAC;AAEF,eAAO,MAAM,cAAc;yBACJ,MAAM,SAAS,MAAM;;;;0BAepB,MAAM,SAAS,MAAM;;;;8BAejB,MAAM,eAAe,MAAM,SAAS,MAAM;;;;CAerE,CAAC"}
