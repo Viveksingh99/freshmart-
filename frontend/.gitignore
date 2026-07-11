@@ -9,6 +9,13 @@
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
+node_modules/
+backend/.env
+frontend/.env.local
+backend/dist/
+frontend/.next/
+.env
+.env.local
 
 # testing
 /coverage
