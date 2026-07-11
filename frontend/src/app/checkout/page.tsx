@@ -44,20 +44,20 @@ export default function CheckoutPage() {
     enabled: isAuthenticated,
   });
 
+  const defaultAddressId = user?.addresses?.length
+    ? (user.addresses.find((a) => a.isDefault) || user.addresses[0])._id
+    : '';
+
   useEffect(() => {
     if (!isAuthenticated) router.push('/login?redirect=/checkout');
-    if (user?.addresses?.length) {
-      const defaultAddr = user.addresses.find((a) => a.isDefault) || user.addresses[0];
-      setSelectedAddress(defaultAddr._id);
-    }
-  }, [isAuthenticated, user, router]);
+  }, [isAuthenticated, router]);
 
   const placeOrder = useMutation({
     mutationFn: () => {
       if (showNewAddress) {
         return orderApi.create({ shippingAddress: newAddress, paymentMethod });
       }
-      return orderApi.create({ addressId: selectedAddress, paymentMethod });
+      return orderApi.create({ addressId: selectedAddress || defaultAddressId, paymentMethod });
     },
     onSuccess: (res) => {
       toast.success('Order placed successfully!');
@@ -85,12 +85,12 @@ export default function CheckoutPage() {
               {user?.addresses?.map((addr: Address) => (
                 <label
                   key={addr._id}
-                  className={`flex cursor-pointer items-start gap-3 rounded-lg border p-4 ${selectedAddress === addr._id && !showNewAddress ? 'border-green-500 bg-green-50' : 'border-gray-200'}`}
+                  className={`flex cursor-pointer items-start gap-3 rounded-lg border p-4 ${(selectedAddress || defaultAddressId) === addr._id && !showNewAddress ? 'border-green-500 bg-green-50' : 'border-gray-200'}`}
                 >
                   <input
                     type="radio"
                     name="address"
-                    checked={selectedAddress === addr._id && !showNewAddress}
+                    checked={(selectedAddress || defaultAddressId) === addr._id && !showNewAddress}
                     onChange={() => { setSelectedAddress(addr._id); setShowNewAddress(false); }}
                   />
                   <div>

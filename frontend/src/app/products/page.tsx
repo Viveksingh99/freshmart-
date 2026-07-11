@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 import { useState, Suspense } from 'react';
@@ -68,20 +69,20 @@ function ProductsContent() {
             <div>
               <h3 className="mb-3 font-semibold">Categories</h3>
               <div className="space-y-1">
-                <a
+                <Link
                   href="/products"
                   className={`block rounded-lg px-3 py-2 text-sm ${!filters.category ? 'bg-green-50 text-green-700' : 'hover:bg-gray-50'}`}
                 >
                   All
-                </a>
+                </Link>
                 {categories?.map((cat) => (
-                  <a
+                  <Link
                     key={cat._id}
                     href={`/products?category=${cat._id}`}
                     className={`block rounded-lg px-3 py-2 text-sm ${filters.category === cat._id ? 'bg-green-50 text-green-700' : 'hover:bg-gray-50'}`}
                   >
                     {cat.name}
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>

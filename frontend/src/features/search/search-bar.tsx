@@ -1,11 +1,11 @@
 'use client';
 
-import { useState, useCallback, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Search, Clock, X } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { productApi } from '@/services/api.service';
-import { debounce, getRecentSearches, addRecentSearch } from '@/lib/utils';
+import { getRecentSearches, addRecentSearch } from '@/lib/utils';
 import type { Product } from '@/types';
 
 interface SearchBarProps {
@@ -18,17 +18,11 @@ export function SearchBar({ categoryId, placeholder = 'Search for products, bran
   const [query, setQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
   const [isOpen, setIsOpen] = useState(false);
-  const [recentSearches, setRecentSearches] = useState<string[]>([]);
-  const wrapperRef = useRef<HTMLDivElement>(null);
-
-  const debouncedSetQuery = useCallback(
-    debounce((value: string) => setDebouncedQuery(value), 300),
-    [],
+  const [recentSearches, setRecentSearches] = useState<string[]>(() =>
+    typeof window !== 'undefined' ? getRecentSearches() : [],
   );
-
-  useEffect(() => {
-    setRecentSearches(getRecentSearches());
-  }, []);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const debounceTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -39,6 +33,13 @@ export function SearchBar({ categoryId, placeholder = 'Search for products, bran
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  const handleQueryChange = (value: string) => {
+    setQuery(value);
+    if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
+    debounceTimerRef.current = setTimeout(() => setDebouncedQuery(value), 300);
+    setIsOpen(true);
+  };
 
   const { data: suggestions = [] } = useQuery({
     queryKey: ['search', debouncedQuery, categoryId],
@@ -67,11 +68,7 @@ export function SearchBar({ categoryId, placeholder = 'Search for products, bran
         <input
           type="text"
           value={query}
-          onChange={(e) => {
-            setQuery(e.target.value);
-            debouncedSetQuery(e.target.value);
-            setIsOpen(true);
-          }}
+          onChange={(e) => handleQueryChange(e.target.value)}
           onFocus={() => setIsOpen(true)}
           onKeyDown={(e) => e.key === 'Enter' && handleSearch(query)}
           placeholder={placeholder}

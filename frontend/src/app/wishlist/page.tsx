@@ -7,7 +7,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Heart, ShoppingCart } from 'lucide-react';
 import Image from 'next/image';
 import { toast } from 'sonner';
-import { wishlistApi, cartApi } from '@/services/api.service';
+import { wishlistApi } from '@/services/api.service';
 import { Button } from '@/components/ui/button';
 import { formatPrice, getEffectivePrice } from '@/lib/utils';
 import { useAppSelector, useAppDispatch } from '@/store/hooks';
